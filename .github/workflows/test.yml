@@ -44,6 +44,13 @@ jobs:
     - name: Run tests
       run: python -m pytest -q
 
+    # Write-guard mutation canaries (scripts/mutation_canaries.py): each
+    # mutates one guard at its call site in a throwaway copy and requires its
+    # named call-site test to go red. Runs on every CI run, not only when a
+    # guard file changes.
+    - name: Run write-guard mutation canaries
+      run: python scripts/mutation_canaries.py
+
     - name: Test package build
       run: python -m build
 
