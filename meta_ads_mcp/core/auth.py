@@ -10,6 +10,7 @@ import asyncio
 import json
 import secrets
 from urllib.parse import urlencode
+from .graph_version import META_GRAPH_API_VERSION
 from .utils import logger
 import requests
 
@@ -278,7 +279,7 @@ class AuthManager:
             "response_type": AUTH_RESPONSE_TYPE,
             "state": state,
         }
-        return f"https://www.facebook.com/v24.0/dialog/oauth?{urlencode(params)}"
+        return f"https://www.facebook.com/{META_GRAPH_API_VERSION}/dialog/oauth?{urlencode(params)}"
     
     def authenticate(self, force_refresh: bool = False) -> Optional[str]:
         """
@@ -454,7 +455,7 @@ def exchange_token_for_long_lived(short_lived_token):
             return None
             
         # Make the API request to exchange the token
-        url = "https://graph.facebook.com/v24.0/oauth/access_token"
+        url = f"https://graph.facebook.com/{META_GRAPH_API_VERSION}/oauth/access_token"
         params = {
             "grant_type": "fb_exchange_token",
             "client_id": app_id,
@@ -516,7 +517,7 @@ def exchange_authorization_code_for_token(code, redirect_uri):
             logger.error("Missing app_id or app_secret for authorization code exchange")
             return None
 
-        url = "https://graph.instagram.com/v24.0/oauth/access_token"
+        url = f"https://graph.instagram.com/{META_GRAPH_API_VERSION}/oauth/access_token"
         params = {
             "client_id": app_id,
             "client_secret": app_secret,

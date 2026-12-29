@@ -21,8 +21,9 @@ from meta_ads_mcp.core.auth import (
     process_token_response,
     exchange_authorization_code_for_token,
 )
+from meta_ads_mcp.core.graph_version import META_GRAPH_API_VERSION
 
-EXPECTED_URL = "https://graph.instagram.com/v24.0/oauth/access_token"
+EXPECTED_URL = f"https://graph.instagram.com/{META_GRAPH_API_VERSION}/oauth/access_token"
 REDIRECT_URI = "http://localhost:8888/callback"
 
 

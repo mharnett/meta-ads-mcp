@@ -227,7 +227,7 @@ async def create_campaign(
         if bid_strategy:
             params["bid_strategy"] = bid_strategy
     else:
-        # No campaign budget: Graph v24.0 requires is_adset_budget_sharing_enabled,
+        # No campaign budget: Graph v24.0+ requires is_adset_budget_sharing_enabled,
         # and bid_strategy belongs on the ad sets.
         params["is_adset_budget_sharing_enabled"] = "false"
 
