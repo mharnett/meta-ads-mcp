@@ -9,11 +9,11 @@ import os
 from urllib.parse import urlparse, parse_qs, urlencode, urlunparse
 from . import auth
 from .auth import needs_authentication, auth_manager, start_callback_server, shutdown_callback_server
+from .graph_version import META_GRAPH_API_VERSION
 from .utils import logger
 from .resilience import with_resilience, safe_response
 
 # Constants
-META_GRAPH_API_VERSION = "v24.0"
 META_GRAPH_API_BASE = f"https://graph.facebook.com/{META_GRAPH_API_VERSION}"
 USER_AGENT = "meta-ads-mcp/1.0"
 

@@ -11,7 +11,7 @@ Create rules pinned here:
 * Every create tool that takes a ``status`` creates PAUSED. Any other status
   is refused before a request is made: create paused, enable separately.
 * ``create_campaign`` never invents a budget. With no campaign budget it
-  sends the ad-set-level request Graph v24.0 requires
+  sends the ad-set-level request Graph v24.0+ requires
   (``is_adset_budget_sharing_enabled``, no campaign ``bid_strategy``).
 * Account ids get the ``act_`` prefix on every create.
 """
@@ -22,6 +22,7 @@ import json
 
 import pytest
 
+from meta_ads_mcp.core.graph_version import META_GRAPH_API_VERSION
 from tests._fake_graph import (  # noqa: F401  (fixtures)
     FAKE_TOKEN,
     dispatch_call,
@@ -32,7 +33,7 @@ from tests._fake_graph import (  # noqa: F401  (fixtures)
 )
 
 
-GRAPH = "https://graph.facebook.com/v24.0"
+GRAPH = f"https://graph.facebook.com/{META_GRAPH_API_VERSION}"
 FAKE_ACCOUNT_NUMBER = "100000000000001"
 FAKE_ACCOUNT = f"act_{FAKE_ACCOUNT_NUMBER}"
 FAKE_CAMPAIGN = "120000000000010"
@@ -148,7 +149,7 @@ class TestCreateCampaign:
         req = _only_request(fake_graph)
         assert req.method == "POST"
         assert req.url == f"{GRAPH}/{FAKE_ACCOUNT}/campaigns"
-        # No campaign budget and no campaign bid strategy; Graph v24.0 requires
+        # No campaign budget and no campaign bid strategy; Graph v24.0+ requires
         # is_adset_budget_sharing_enabled when budgets live on the ad sets.
         assert req.form == {
             "name": "Test Campaign",
